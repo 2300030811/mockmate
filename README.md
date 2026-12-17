@@ -9,6 +9,7 @@ MockMate is a state-of-the-art, AI-driven career laboratory and developer optimi
 <br/>
 
 [![Live Demo](https://img.shields.io/badge/LIVE_DEMO-mockmate--delta.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://mockmate-delta.vercel.app/)
+[![License: All Rights Reserved](https://img.shields.io/badge/License-All_Rights_Reserved-dc2626?style=for-the-badge)](./LICENSE)
 
 [![Next.js 14](https://img.shields.io/badge/next.js-14-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -250,8 +251,10 @@ npm run dev
 
 ---
 
-<div align="center">
+## 📜 License & Usage
 
-**MIT License — © 2026 MockMate**
+**All Rights Reserved — © 2026 [Bhima Mahesh Sai](https://github.com/2300030811)**
 
-</div>
+This repository is publicly visible strictly for **portfolio showcase, recruiter review, and evaluation purposes**. It is **not** open-source software.
+
+You may **not** copy, redistribute, modify, deploy, or submit this codebase (in whole or in part) without prior written permission from the author. See the [`LICENSE`](./LICENSE) file for full terms.

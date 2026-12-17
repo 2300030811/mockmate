@@ -27,6 +27,8 @@ const envSchema = z.object({
   GROQ_API_KEY: z.string().optional(),
   RESEND_API_KEY: z.string().optional(),
   FEEDBACK_EMAIL: z.string().email().optional(),
+  ADMIN_EMAIL: z.preprocess((val) => val === "" ? undefined : val, z.string().email().optional()),
+  PLACEMENTS_NOTIFICATION_EMAIL: z.preprocess((val) => val === "" ? undefined : val, z.string().email().optional()),
   JUDGE0_API_KEY: z.string().optional(),
 
   // Quiz Data Sources
@@ -73,6 +75,8 @@ export const env = _env.success
       GROQ_API_KEY: process.env.GROQ_API_KEY,
       RESEND_API_KEY: process.env.RESEND_API_KEY,
       FEEDBACK_EMAIL: process.env.FEEDBACK_EMAIL,
+      ADMIN_EMAIL: process.env.ADMIN_EMAIL,
+      PLACEMENTS_NOTIFICATION_EMAIL: process.env.PLACEMENTS_NOTIFICATION_EMAIL,
       JUDGE0_API_KEY: process.env.JUDGE0_API_KEY,
       AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT: process.env.AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT,
       AZURE_DOCUMENT_INTELLIGENCE_KEY: process.env.AZURE_DOCUMENT_INTELLIGENCE_KEY,

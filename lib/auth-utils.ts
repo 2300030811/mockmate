@@ -50,7 +50,7 @@ export async function requireAdmin(): Promise<boolean> {
       return false;
     }
 
-    if (user.email === ADMIN_EMAIL) return true;
+    if (ADMIN_EMAIL && user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()) return true;
 
     // Check app_metadata first (server-only controlled in Supabase auth)
     if (user.app_metadata?.role === "admin") return true;

@@ -70,6 +70,11 @@ async function sendNoticeEmailToReviewer(payload: {
     return { dispatched: false, error: "Email service API key not configured" };
   }
 
+  if (!payload.recipientEmail) {
+    logger.warn("PLACEMENTS_NOTIFICATION_EMAIL not configured; skipping Resend email dispatch.");
+    return { dispatched: false, error: "Notification email not configured" };
+  }
+
   try {
     const resend = new Resend(apiKey);
     const result = await resend.emails.send({
@@ -119,7 +124,7 @@ async function sendNoticeEmailToReviewer(payload: {
           </div>
 
           <div style="border-top: 1px solid #e2e2ec; padding-top: 12px; font-size: 12px; color: #8b8b9e; text-align: center;">
-            MockMate Placement Security Protocol &bull; Dispatched to ${escapeHtml(payload.recipientEmail)} &bull; Only authorized administrator (${escapeHtml(ADMIN_EMAIL)}) has direct permission to add or modify live radar drives.
+            MockMate Placement Security Protocol &bull; Dispatched to ${escapeHtml(payload.recipientEmail)} &bull; Only authorized administrators${ADMIN_EMAIL ? ` (${escapeHtml(ADMIN_EMAIL)})` : ""} have direct permission to add or modify live radar drives.
           </div>
         </div>
       `,
@@ -201,7 +206,7 @@ export async function analyzePlacementTextAction(
 
 /**
  * Server action for non-admin students to submit pasted notices for administrator verification.
- * Dispatches to 2300030811@kluniversity.in and registers as pending_admin_review.
+ * Dispatches to PLACEMENTS_NOTIFICATION_EMAIL and registers as pending_admin_review.
  */
 export async function submitNoticeForAdminReviewAction(
   rawText: string,
@@ -282,7 +287,7 @@ export async function submitNoticeForAdminReviewAction(
 
 /**
  * Server action to confirm and idempotently persist reviewed placement items.
- * Strictly requires admin permission (2300030811cser@gmail.com or profile role === "admin").
+ * Strictly requires admin permission (ADMIN_EMAIL or profile role === "admin").
  * Non-admin users are blocked from direct writes.
  */
 export async function confirmPlacementImportAction(
