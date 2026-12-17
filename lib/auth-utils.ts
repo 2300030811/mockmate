@@ -55,6 +55,9 @@ export async function requireAdmin(): Promise<boolean> {
     // Check app_metadata first (server-only controlled in Supabase auth)
     if (user.app_metadata?.role === "admin") return true;
 
+    // Check app_metadata first (server-only controlled in Supabase auth)
+    if (user.app_metadata?.role === "admin") return true;
+
     const profile = await profileRepository.getProfileFields(supabase, user.id, "role");
 
     return profile?.role === "admin";
