@@ -12,7 +12,7 @@ vi.mock("@/utils/supabase/server", () => ({
   createClient: vi.fn().mockReturnValue({
     auth: {
       getUser: vi.fn().mockResolvedValue({
-        data: { user: { id: "user-session-123", email: "student@kluniversity.in" } },
+        data: { user: { id: "user-session-123", email: "student@example.com" } },
         error: null,
       }),
     },
@@ -45,10 +45,11 @@ vi.mock("next/cache", () => ({
 }));
 
 // Mock constants
-vi.mock("@/lib/constants", () => ({
-  ADMIN_EMAIL: "2300030811cser@gmail.com",
-  PLACEMENTS_NOTIFICATION_EMAIL: "2300030811@kluniversity.in",
+const mockConstants = vi.hoisted(() => ({
+  ADMIN_EMAIL: "admin@example.com",
+  PLACEMENTS_NOTIFICATION_EMAIL: "placements@example.com",
 }));
+vi.mock("@/lib/constants", () => mockConstants);
 
 // Mock auth utils
 vi.mock("@/lib/auth-utils", () => ({
@@ -86,6 +87,8 @@ import { requireAdmin } from "@/lib/auth-utils";
 describe("Placements Import Server Actions", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockConstants.ADMIN_EMAIL = "admin@example.com";
+    mockConstants.PLACEMENTS_NOTIFICATION_EMAIL = "placements@example.com";
   });
 
   describe("getPlacementAdminStatusAction", () => {
@@ -144,6 +147,15 @@ describe("Placements Import Server Actions", () => {
       expect(res.emailDispatched).toBe(true);
       expect(res.submissionId).toBeDefined();
       expect(res.message).toContain("administrators");
+    });
+
+    it("skips Resend dispatch gracefully when PLACEMENTS_NOTIFICATION_EMAIL is unset", async () => {
+      mockConstants.PLACEMENTS_NOTIFICATION_EMAIL = "";
+      const notice = "Microsoft SDE Intern drive scheduled next week for CSE.";
+      const res = await submitNoticeForAdminReviewAction(notice, "Microsoft: SDE Intern");
+
+      expect(res.success).toBe(true);
+      expect(res.emailDispatched).toBe(false);
     });
   });
 

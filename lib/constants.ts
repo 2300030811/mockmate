@@ -35,10 +35,12 @@ export const QUIZ_ROUTES: Record<string, string> = Object.fromEntries(
 /**
  * Primary administrator email with direct write access to placement notices and live radar.
  */
-export const ADMIN_EMAIL = "2300030811cser@gmail.com";
+export const ADMIN_EMAIL = process.env.ADMIN_EMAIL?.trim() || "";
 
 /**
  * Notification inbox where user-submitted circulars and drive notices are dispatched for review.
  */
-export const PLACEMENTS_NOTIFICATION_EMAIL = "2300030811@kluniversity.in";
+export const PLACEMENTS_NOTIFICATION_EMAIL =
+  process.env.PLACEMENTS_NOTIFICATION_EMAIL?.trim() ||
+  ADMIN_EMAIL;
 
