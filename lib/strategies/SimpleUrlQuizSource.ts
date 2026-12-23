@@ -7,8 +7,13 @@ import { detectAndParse } from "@/lib/parsers";
 export class SimpleUrlQuizSource extends BaseQuizSource {
   private url: string | undefined;
 
-  constructor(label: string, url: string | undefined, defaultExamCount: number = 65) {
-    super(label, defaultExamCount);
+  constructor(
+    label: string,
+    url: string | undefined,
+    defaultExamCount: number = 65,
+    categoryId?: string,
+  ) {
+    super(label, defaultExamCount, categoryId);
     this.url = url;
   }
 

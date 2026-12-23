@@ -1,6 +1,6 @@
 "use server";
 
-import { createClient } from "@/utils/supabase/server";
+import { createAdminClient } from "@/utils/supabase/admin";
 import { QuizFactory } from "@/lib/strategies/QuizFactory";
 import { clearQuizCache } from "@/lib/quiz-cache";
 import { requireAdmin } from "@/lib/auth-utils";
@@ -11,7 +11,7 @@ import { getAllCategories } from "@/lib/quiz-registry";
 export async function seedDatabase() {
   if (!await requireAdmin()) throw new Error("Admin access required.");
 
-  const supabase = createClient();
+  const supabase = createAdminClient();
   const results = [];
   const categories = getAllCategories();
 

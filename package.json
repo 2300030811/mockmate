@@ -18,7 +18,8 @@
     "test:watch": "vitest --watch",
     "test:coverage": "vitest run --coverage",
     "verify:career-ops": "node scripts/verify-career-ops.mjs",
-    "doctor:career-ops": "node scripts/doctor-career-ops.mjs"
+    "doctor:career-ops": "node scripts/doctor-career-ops.mjs",
+    "seed:quizzes": "node -e \"require('jiti')(process.cwd()+'/package.json',{alias:{'@':process.cwd()}})('./scripts/seed-quizzes.ts').runCli()\" --"
   },
   "dependencies": {
     "@azure/ai-form-recognizer": "^5.1.0",

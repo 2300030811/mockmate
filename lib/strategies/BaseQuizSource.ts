@@ -7,15 +7,17 @@ import { getCachedQuestions, setCachedQuestions } from "@/lib/quiz-cache";
 export abstract class BaseQuizSource {
   protected defaultExamCount: number;
   protected label: string;
+  protected categoryId: string;
 
-  constructor(label: string, defaultExamCount: number = 65) {
+  constructor(label: string, defaultExamCount: number = 65, categoryId?: string) {
     this.label = label;
     this.defaultExamCount = defaultExamCount;
+    this.categoryId = (categoryId || label).toLowerCase();
   }
 
   // Template method: Cache → DB → Remote (with write-back)
   async fetchRawQuestions(forceRefresh: boolean = false): Promise<QuizQuestion[]> {
-      const category = this.label.toLowerCase();
+      const category = this.categoryId;
 
       // 0. Check in-memory cache (skip if forcing refresh)
       if (!forceRefresh) {
