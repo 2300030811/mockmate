@@ -63,6 +63,8 @@ backup/
 # Data dumps (should not be in repo)
 mongodb1.json
 *.dump.json
+/azure_quizzes_backup/
+/quiz_raws/
 
 # LLM Scratch
 /scratch/

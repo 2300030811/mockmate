@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { QuizQuestion } from "@/types";
 
 // Zod schemas for validation
 const PCAPOptionSchema = z.record(z.string());
@@ -104,6 +105,70 @@ export function parsePCAPData(text: string): PCAPBatch[] {
   }
 
   return batches;
+}
+
+/**
+ * Parses raw PCAP text (batches with optional [cite_start] markers) into normalized QuizQuestion items.
+ */
+export function parsePCAPQuestions(text: string): QuizQuestion[] {
+  const data = parsePCAPData(text);
+  const allQuestions: QuizQuestion[] = [];
+
+  for (const batch of data) {
+    if (!batch.questions || !Array.isArray(batch.questions)) continue;
+
+    for (const q of batch.questions) {
+      const optionsMap = q.options || {};
+      const optionsKeys = Object.keys(optionsMap).sort();
+      const optionsArray = optionsKeys.map((k) => optionsMap[k] as string);
+
+      let answer: string | string[] = "";
+      if (q.correctAnswer && Array.isArray(q.correctAnswer)) {
+        if (q.correctAnswer.length === 1) {
+          answer = optionsMap[q.correctAnswer[0]] || "";
+        } else {
+          answer = q.correctAnswer.map((k: string) => optionsMap[k] || "");
+        }
+      }
+
+      let explanation = q.explanation ? q.explanation.replace(/\[cite: \d+\]/g, "").trim() : "";
+
+      if (q.id === 141) {
+        explanation = "Attempting to delete an index that is out of range raises an IndexError. Here, `del spam[4]` targets the 5th element, but the list only has indices 0 to 4 (element 16). After checking range(4) creates [0,1,2,3], so index 4 is invalid.";
+      } else if (q.id === 64) {
+        explanation = "The loop iterates through range(1, 3) (i.e., 1 and 2). For i=1: 1%1==0 -> prints '*'. For i=2: 2%2==0 and 2>1 -> prints '*'. Total 2 stars printed.";
+      }
+
+      if (explanation.includes("Wait,")) {
+        const parts = explanation.split("Wait,");
+        let clean = parts[0].trim();
+        if (clean.length < 15) {
+          if (explanation.includes("**Correction**")) {
+            clean = explanation.split("**Correction**")[1].replace(/^[:\s]+/, "").trim();
+          } else {
+            clean = "Review the code execution logic.";
+          }
+        }
+        explanation = clean;
+      }
+
+      if (explanation.includes("I will provide")) {
+        explanation = explanation.split("I will provide")[0].trim();
+      }
+
+      allQuestions.push({
+        id: `${batch.batchId || 0}-${q.id}`,
+        type: q.type === "multiple" ? "MSQ" : "mcq",
+        question: q.question,
+        code: q.code,
+        options: optionsArray,
+        answer,
+        explanation,
+      });
+    }
+  }
+
+  return allQuestions;
 }
 
 function normalizeToBatches(parsed: unknown): PCAPBatch[] {

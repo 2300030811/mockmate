@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { QuizFetcher } from "./quiz-fetcher";
 import { quizRepository } from "@/lib/db/quiz-repository";
 
-vi.mock("@/utils/supabase/server", () => ({
-  createClient: vi.fn(() => ({})),
+vi.mock("@/utils/supabase/admin", () => ({
+  createAdminClient: vi.fn(() => ({})),
 }));
 
 vi.mock("@/lib/db/quiz-repository", () => ({

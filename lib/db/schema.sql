@@ -108,7 +108,7 @@ CREATE POLICY "Admins can delete results" ON quiz_results FOR DELETE USING (
 DROP POLICY IF EXISTS "Allow public read access to quizzes" ON quizzes;
 DROP POLICY IF EXISTS "Admins can manage quizzes" ON quizzes;
 
-CREATE POLICY "Allow public read access to quizzes" ON quizzes FOR SELECT USING (true);
+-- Quizzes are read server-side via service role (createAdminClient) so raw question banks are never exposed to anon clients.
 CREATE POLICY "Admins can manage quizzes" ON quizzes FOR ALL USING (
   EXISTS (SELECT 1 FROM profiles WHERE id = auth.uid() AND role = 'admin')
 );
